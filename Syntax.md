@@ -36,3 +36,20 @@ Would output:
 ```html
 <p>foo &amp; bar</p>
 ```
+
+## Comments
+
+Three types of comments are supported in code blocks.
+
+```
+# Single line comment.
+
+// Another single line comment.
+
+/*
+  Comment which can span multiple lines. These multi-line comments can be
+  nested.
+*/
+```
+
+If file begins with a shebang (`#!`), it is omitted from the output.
