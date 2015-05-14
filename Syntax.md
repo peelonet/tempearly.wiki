@@ -2,15 +2,15 @@
 
 ## Code blocks
 
-Blocks of code are separated from text with `<%` and `%>` tags.
+Blocks of code are separated from text with `{%` and `%}` tags.
 
 For example:
 ```html
 This text is outputted into the response.
-<%
+{%
 # This however, is a code block which is executed.
 foo = "bar";
-%>
+%}
 ```
 
 ## Expressions
@@ -18,7 +18,7 @@ foo = "bar";
 Expressions can be embedded into text where they are evaluated, converted into strings and outputted into the response.
 
 ```html
-<p>${1 + 1}</p>
+<p>{{ 1 + 1 }}</p>
 ```
 
 Would output:
@@ -26,16 +26,7 @@ Would output:
 <p>2</p>
 ```
 
-If expression is written in form `$!expression!`, XML-entities are escaped from the resulting string.
-
-```html
-<p>$!"foo & bar"!</p>
-```
-
-Would output:
-```html
-<p>foo &amp; bar</p>
-```
+XML-entities are always escaped in expressions, so `{{ "foo & bar" }}` would output `foo &amp; bar`. If you want to disable this escaping, you can enclose the expression with `{!` and `!}` instead.
 
 ## Comments
 
@@ -51,5 +42,7 @@ Three types of comments are supported in code blocks.
   nested.
 */
 ```
+
+In HTML, everything inside `{# ... #}` is also considered to be an comment and is omitted from the final output.
 
 If file begins with a shebang (`#!`), it is omitted from the output.
